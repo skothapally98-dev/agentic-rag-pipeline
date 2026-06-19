@@ -1,0 +1,7 @@
+Project Alpha code name is 'Phoenix'. The launch date is Q3 2026. The budget cap is $2.4M.
+Agentic RAG combines retrieval-augmented generation with autonomous agents that can decide when to search.
+
+Acme Corp's upcoming product is called 'Project Zeus'. 
+The lead engineer is Sarah Jenkins. 
+It is scheduled to launch in December 2026 with a target manufacturing cost of under $45 per unit. 
+The primary feature is a solar-powered battery that lasts for 10 years.

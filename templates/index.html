@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic RAG Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 50px; }
+        .card { border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .spinner-border { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4 mb-4">
+                    <h2 class="text-center mb-4">🤖 Agentic RAG Pipeline</h2>
+                    <form id="ragForm">
+                        <div class="mb-3">
+                            <label for="question" class="form-label">Ask a question about Project Phoenix:</label>
+                            <input type="text" class="form-control form-control-lg" id="question" required placeholder="e.g., Tell me details about the timeline and pricing constraints">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" id="loader"></span>
+                            Execute Agentic Loop
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card p-4 d-none" id="responseCard">
+                    <h4>Final Agent Response</h4>
+                    <hr>
+                    <div id="finalResponse" class="p-3 bg-light rounded" style="white-space: pre-wrap;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('ragForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const question = document.getElementById('question').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const loader = document.getElementById('loader');
+            const responseCard = document.getElementById('responseCard');
+            const finalResponse = document.getElementById('finalResponse');
+
+            // Show loading state
+            loader.style.display = 'inline-block';
+            submitBtn.disabled = true;
+            responseCard.classList.add('d-none');
+
+            try {
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+                const data = await response.json();
+                
+                // Show answer
+                finalResponse.innerText = data.response;
+                responseCard.classList.remove('d-none');
+            } catch (error) {
+                finalResponse.innerText = "An error occurred while processing your request.";
+                responseCard.classList.remove('d-none');
+            } finally {
+                loader.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
